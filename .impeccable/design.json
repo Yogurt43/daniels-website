@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T23:40:36+00:00",
+  "title": "Design System: Daniel Onofreichuk Demyan",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Wall Paper",
+        "canonical": "oklch(95.3% 0.017 88.0)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#272520",
+          "#44423c",
+          "#64615a",
+          "#86827a",
+          "#a9a59b",
+          "#cdc9be",
+          "#f3eee2"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Cardstock",
+        "canonical": "oklch(91.7% 0.026 86.9)",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464238",
+          "#666156",
+          "#888275",
+          "#aba496",
+          "#d0c8b8",
+          "#f6eedc"
+        ]
+      },
+      "card-deep": {
+        "role": "neutral",
+        "displayName": "Deep Cardstock",
+        "canonical": "oklch(88.4% 0.031 86.5)",
+        "tonalRamp": [
+          "#0e0b05",
+          "#29251b",
+          "#474136",
+          "#676153",
+          "#898271",
+          "#ada492",
+          "#d2c8b3",
+          "#f7eed8"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Registrar Blue",
+        "canonical": "oklch(32.2% 0.112 259.1)",
+        "tonalRamp": [
+          "#000332",
+          "#002157",
+          "#1b4079",
+          "#3f6197",
+          "#6483b5",
+          "#8aa6d3",
+          "#b2cbf2",
+          "#dbf0ff"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Blue Ink",
+        "canonical": "oklch(48.6% 0.076 258.3)",
+        "tonalRamp": [
+          "#010a1e",
+          "#132540",
+          "#2b4265",
+          "#46628c",
+          "#6a84aa",
+          "#90a7c8",
+          "#b8cbe7",
+          "#e1f0ff"
+        ]
+      },
+      "rule": {
+        "role": "primary",
+        "displayName": "Registrar Blue (rule)",
+        "canonical": "oklch(32.2% 0.112 259.1)",
+        "tonalRamp": [
+          "#000332",
+          "#002157",
+          "#1b4079",
+          "#3f6197",
+          "#6483b5",
+          "#8aa6d3",
+          "#b2cbf2",
+          "#dbf0ff"
+        ]
+      },
+      "rule-faint": {
+        "role": "neutral",
+        "displayName": "Faint Rule",
+        "canonical": "rgba(8, 48, 107, 0.18)",
+        "tonalRamp": [
+          "#000332",
+          "#002157",
+          "#1b4079",
+          "#3f6197",
+          "#6483b5",
+          "#8aa6d3",
+          "#b2cbf2",
+          "#dbf0ff"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Index Green",
+        "canonical": "oklch(69.8% 0.100 131.8)",
+        "tonalRamp": [
+          "#040f00",
+          "#192b07",
+          "#334a1f",
+          "#506b38",
+          "#6e8e53",
+          "#8fb271",
+          "#b4d69a",
+          "#dcfac4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Wordmark",
+        "purpose": "The artist's name in the top bar only."
+      },
+      "headline": {
+        "displayName": "Record Title",
+        "purpose": "Italic title of the work at the head of its object record."
+      },
+      "body-large": {
+        "displayName": "Statement",
+        "purpose": "Artist statement on Info, max 62ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text and record field values (14px)."
+      },
+      "title": {
+        "displayName": "Tab / Step",
+        "purpose": "Guide tabs and Previous/Next steps."
+      },
+      "caption": {
+        "displayName": "Wall Caption",
+        "purpose": "Label under each plate; title italic, date regular in ink-2."
+      },
+      "label-section": {
+        "displayName": "Section Label",
+        "purpose": "Uppercase section name on the index line and Info heading."
+      },
+      "label": {
+        "displayName": "Record Label",
+        "purpose": "Uppercase record header and field labels."
+      },
+      "numeral": {
+        "displayName": "Accession Numeral",
+        "purpose": "Accession numbers, counts and positions in tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate-lift",
+        "value": "0 2px 4px rgba(8, 48, 107, 0.06), 0 12px 28px rgba(8, 48, 107, 0.1)",
+        "purpose": "Wall plate on hover, with translateY(-2px); off on touch."
+      },
+      {
+        "name": "plate-on-table",
+        "value": "0 1px 2px rgba(8, 48, 107, 0.08), 0 16px 40px rgba(8, 48, 107, 0.12)",
+        "purpose": "Enlarged plate in the work view, at rest."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Plate lift and the record slide."
+      },
+      {
+        "name": "fill-hover",
+        "value": "120ms linear",
+        "purpose": "Background fill changes on tabs and steps."
+      },
+      {
+        "name": "plate-lift",
+        "value": "260ms",
+        "purpose": "Transform and shadow on wall plates."
+      },
+      {
+        "name": "file-in",
+        "value": "320ms; translateX(16px) and fade to rest",
+        "purpose": "The object record's single entrance; removed under reduced motion."
+      },
+      {
+        "name": "section-change",
+        "value": "instant",
+        "purpose": "Section and route changes do not animate."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1100px"
+      },
+      {
+        "name": "md",
+        "value": "860px"
+      },
+      {
+        "name": "sm",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Guide Tabs",
+      "kind": "nav",
+      "refersTo": "guide-tab",
+      "description": "Drawer guide tabs sitting on the top bar's blue rule; green marks the current section.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" class=\"ds-tab\" aria-current=\"page\">Paintings<span class=\"ds-count\">10</span></a><a href=\"#\" class=\"ds-tab\">Drawings<span class=\"ds-count\">8</span></a><a href=\"#\" class=\"ds-tab\">Info</a></nav>",
+      "css": ".ds-tabs{font-family:'Libre Franklin',system-ui,sans-serif;display:flex;align-items:flex-end;gap:2px;padding:0 40px;background:#f4efe3;border-bottom:1px solid #08306b;height:64px;color:#08306b}.ds-tab{display:flex;align-items:baseline;gap:6px;height:40px;margin-bottom:-1px;padding:10px 16px 0;font-size:14px;font-weight:500;color:inherit;text-decoration:none;border:1px solid transparent;border-bottom:0;border-radius:3px 3px 0 0;transition:background-color 120ms linear}.ds-tab:hover{background:#ebe3d1}.ds-tab:focus-visible{outline:2px solid #08306b;outline-offset:3px}.ds-tab[aria-current=page]{background:#87ab69;border-color:#08306b;font-weight:600}.ds-count{font-size:11px;font-weight:500;color:#44608a;font-variant-numeric:tabular-nums}.ds-tab[aria-current=page] .ds-count{color:#08306b}"
+    },
+    {
+      "name": "Index Line",
+      "kind": "custom",
+      "refersTo": "index-line",
+      "description": "Section name and count line under the bar.",
+      "html": "<div class=\"ds-index\"><h1>Paintings</h1><span>10 works · 2023–2025</span></div>",
+      "css": ".ds-index{font-family:'Libre Franklin',system-ui,sans-serif;display:flex;justify-content:space-between;align-items:baseline;padding:48px 40px 24px;font-size:13px;color:#44608a;background:#f4efe3;font-variant-numeric:tabular-nums}.ds-index h1{margin:0;font-size:13px;font-weight:600;color:#08306b;letter-spacing:.06em;text-transform:uppercase}"
+    },
+    {
+      "name": "Wall Tile",
+      "kind": "card",
+      "refersTo": "wall-plate",
+      "description": "A work at true proportion with its accession number, italic title and date beneath.",
+      "html": "<a href=\"#\" class=\"ds-tile\"><div class=\"ds-plate\"></div><div class=\"ds-label\"><span class=\"ds-acc\">DOD.2025.01</span><span class=\"ds-t\">Untitled</span><span class=\"ds-d\">2025</span></div></a>",
+      "css": ".ds-tile{font-family:'Libre Franklin',system-ui,sans-serif;display:block;width:240px;color:#08306b;text-decoration:none}.ds-plate{aspect-ratio:.8;background:#ebe3d1;transition:transform 260ms cubic-bezier(.16,1,.3,1),box-shadow 260ms cubic-bezier(.16,1,.3,1)}.ds-tile:hover .ds-plate{transform:translateY(-2px);box-shadow:0 2px 4px rgba(8,48,107,.06),0 12px 28px rgba(8,48,107,.1)}.ds-tile:focus-visible{outline:2px solid #08306b;outline-offset:3px}.ds-label{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding-top:12px;font-size:13px;line-height:1.4}.ds-acc{color:#44608a;font-size:11px;padding-top:2px;font-variant-numeric:tabular-nums;letter-spacing:.02em}.ds-t{font-style:italic;font-weight:500}.ds-d{grid-column:2;color:#44608a}.ds-tile:hover .ds-t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}"
+    },
+    {
+      "name": "Object Record",
+      "kind": "custom",
+      "refersTo": "object-record",
+      "description": "The ruled registrar's card beside an enlarged work: header, italic title, hairline fields, steps and back link.",
+      "html": "<aside class=\"ds-record\"><header><span>Object record</span><span class=\"ds-pos\">3 / 10</span></header><h1>Untitled</h1><dl><div class=\"ds-field\"><dt>Date</dt><dd>2025</dd></div><div class=\"ds-field\"><dt>Medium</dt><dd>Oil on canvas</dd></div><div class=\"ds-field\"><dt>Accession</dt><dd>DOD.2025.03</dd></div></dl><p class=\"ds-stamp\">Placeholder record. Image and details to come.</p><nav><a href=\"#\" class=\"ds-step\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M10 3 5 8l5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>Previous</a><a href=\"#\" class=\"ds-step\">Next<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m6 3 5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a></nav><a href=\"#\" class=\"ds-back\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"/></svg>All paintings</a></aside>",
+      "css": ".ds-record{font-family:'Libre Franklin',system-ui,sans-serif;width:360px;background:#ebe3d1;color:#08306b;border:1px solid #08306b;animation:ds-file-in 320ms cubic-bezier(.16,1,.3,1) both}@keyframes ds-file-in{from{transform:translateX(16px);opacity:.001}}.ds-record header{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 16px;border-bottom:1px solid #08306b;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}.ds-pos{font-weight:500;letter-spacing:.02em;color:#44608a;font-variant-numeric:tabular-nums}.ds-record h1{margin:0;padding:24px 16px 20px;font-size:26px;line-height:1.15;font-weight:500;font-style:italic;letter-spacing:-.01em}.ds-record dl{margin:0}.ds-field{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:10px 16px;border-top:1px solid rgba(8,48,107,.18);font-size:14px}.ds-field dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#44608a;padding-top:2px}.ds-field dd{margin:0}.ds-stamp{margin:16px;padding:8px 12px;border:1px dashed #44608a;color:#44608a;font-size:12px}.ds-record nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #08306b}.ds-step{display:flex;align-items:center;gap:8px;height:56px;padding:0 16px;font-size:14px;font-weight:500;color:inherit;text-decoration:none;transition:background-color 120ms linear}.ds-step+.ds-step{border-left:1px solid #08306b;justify-content:flex-end}.ds-step:hover{background:#e2d8c2}.ds-step:focus-visible,.ds-back:focus-visible{outline:2px solid #08306b;outline-offset:3px}.ds-step svg{width:16px;height:16px;flex:none}.ds-back{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-top:1px solid #08306b;font-size:13px;color:#44608a;text-decoration:none}.ds-back:hover{color:#08306b}.ds-back svg{width:14px;height:14px}@media (prefers-reduced-motion:reduce){.ds-record{animation:none}}"
+    },
+    {
+      "name": "Record Step",
+      "kind": "button",
+      "refersTo": "record-step",
+      "description": "Previous/Next control inside the record; the site's only button-like element.",
+      "html": "<a href=\"#\" class=\"ds-stepbtn\">Next<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m6 3 5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
+      "css": ".ds-stepbtn{font-family:'Libre Franklin',system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 16px;font-size:14px;font-weight:500;color:#08306b;background:#ebe3d1;border:1px solid #08306b;text-decoration:none;transition:background-color 120ms linear}.ds-stepbtn:hover{background:#e2d8c2}.ds-stepbtn:focus-visible{outline:2px solid #08306b;outline-offset:3px}.ds-stepbtn svg{width:16px;height:16px}"
+    },
+    {
+      "name": "Contact Link",
+      "kind": "custom",
+      "refersTo": "object-record",
+      "description": "Underlined link inside the Info record; the underline turns green on hover.",
+      "html": "<a href=\"#\" class=\"ds-link\">studio@example.com</a>",
+      "css": ".ds-link{font-family:'Libre Franklin',system-ui,sans-serif;font-size:14px;color:#08306b;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.ds-link:hover{text-decoration-color:#87ab69;text-decoration-thickness:2px}.ds-link:focus-visible{outline:2px solid #08306b;outline-offset:3px}"
+    },
+    {
+      "name": "Placeholder Plate",
+      "kind": "custom",
+      "refersTo": "wall-plate",
+      "description": "Registrar's photograph-pending plate with corner crop marks; temporary until real images land.",
+      "html": "<div class=\"ds-ph\"><i class=\"ds-cm ds-tl\"></i><i class=\"ds-cm ds-tr\"></i><i class=\"ds-cm ds-bl\"></i><i class=\"ds-cm ds-br\"></i><span class=\"ds-ph-id\">DOD.2025.01</span><span class=\"ds-ph-note\">Image to come</span></div>",
+      "css": ".ds-ph{font-family:'Libre Franklin',system-ui,sans-serif;position:relative;width:240px;aspect-ratio:.8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#e4d9c1;color:#44608a}.ds-ph-id{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}.ds-ph-note{font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}.ds-cm{position:absolute;width:10px;height:10px;border:0 solid rgba(8,48,107,.4)}.ds-tl{top:8px;left:8px;border-width:1px 0 0 1px}.ds-tr{top:8px;right:8px;border-width:1px 1px 0 0}.ds-bl{bottom:8px;left:8px;border-width:0 0 1px 1px}.ds-br{bottom:8px;right:8px;border-width:0 1px 1px 0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Registrar's Card",
+    "overview": "Every work is filed like a museum acquisition. The site is a quiet wall of images on creme cardstock, and behind each image sits a ruled object record: accession number, title, date, medium, dimensions, each on its own hairline field. The interface borrows its vocabulary from the registrar's office and the card catalogue (drawer guide tabs, accession numerals, ruled fields, a dashed \"pending\" stamp) and spends almost nothing else. The work leads; the paperwork stays in one blue ink.\n\nDensity is low on the wall and tight on the record. The wall gives each piece generous air (48px between rows, 32px between columns) and shows it at its true proportion; the record packs its facts into 8px-module fields like a form. One sans family carries everything, with italics reserved for titles of works so the caption reads as a museum label.\n\nThe system rejects the template artist site: white ground, centred logo, hamburger menu and lightbox carousel. Navigation is always visible as tabs, the name sits left as a wordmark, and a work opens into a page with its record beside it rather than into an overlay.",
+    "keyCharacteristics": [
+      "Creme paper ground with cardstock-toned surfaces; no white anywhere.",
+      "One type ink (deep blue) for all text and all structural rules.",
+      "Green appears only to mark where you are.",
+      "1px blue hairlines draw every boundary that matters; faint blue hairlines separate fields within one.",
+      "One 8px module sets gaps, field heights and paddings.",
+      "Works shown at true aspect ratio in justified rows, never cropped to a uniform tile."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "All text is Registrar Blue or Faded Blue Ink. No black, no grey, no second text hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The You-Are-Here Rule",
+        "body": "Green marks the current location (active tab, selection) and nothing else. It is a fill or an underline, never a text color.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-White Rule",
+        "body": "Surfaces step through paper, card and deep card. Pure white never appears.",
+        "section": "colors"
+      },
+      {
+        "name": "The Italic Title Rule",
+        "body": "A work's title is always italic medium, on the wall and on the record. Nothing else on the site is italic.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numeral Rule",
+        "body": "Accession numbers, counts and positions use tabular figures so columns of DOD.YYYY.NN align.",
+        "section": "typography"
+      },
+      {
+        "name": "The Module Rule",
+        "body": "Gaps, paddings and field heights are multiples or half-multiples of the 8px module (`--u`): fields 40px, steps 56px, back link 48px, record padding 16px.",
+        "section": "layout"
+      },
+      {
+        "name": "The True Proportion Rule",
+        "body": "A work is never cropped to fit a grid cell. Rows flex around the work's ratio.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper Not Glass Rule",
+        "body": "Panels and records carry borders, never shadows. Only the artwork lifts.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every text in Registrar Blue (#08306b) or Faded Blue Ink (#44608a).",
+      "**Do** reserve Index Green (#87ab69) for the active tab, selection and the contact-link hover underline.",
+      "**Do** build gaps and field heights from the 8px module.",
+      "**Do** show every work at its true aspect ratio and give each one a caption with accession number, italic title and date.",
+      "**Do** separate record fields with 1px Faint Rule hairlines and close the record with a 1px Registrar Blue border.",
+      "**Do** keep corners square everywhere except the 3px top corners of guide tabs."
+    ],
+    "donts": [
+      "**Don't** use a white ground, a centred logo, a hamburger menu or a lightbox carousel.",
+      "**Don't** put a shadow on records, bars or panels; only artwork plates lift.",
+      "**Don't** use green as a text color or as decoration.",
+      "**Don't** crop works to uniform grid cells.",
+      "**Don't** italicize anything other than titles of works.",
+      "**Don't** animate section changes; only the record slides."
+    ]
+  }
+}
