@@ -27,28 +27,13 @@
     grid: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>',
   };
 
-  // A registrar's "photograph pending" plate, drawn at the work's true proportion.
+  // A registrar's "photograph pending" plate. Labels and crop marks keep one
+  // on-screen size whatever the work's proportions.
   function placeholder(w) {
-    const r = ratioOf(w);
-    const W = 1000, H = Math.round(W / r);
-    const fills = { paintings: "#e4d9c1", drawings: "#efe8d9", printmaking: "#ece4d3", archive: "#e1d8c5" };
-    const fill = fills[w.section] || "#e6ddca";
-    const m = 44, k = 26; // crop-mark inset and length
-    const crop = [
-      [m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1],
-    ].map(([x, y, dx, dy]) => `<path d="M${x} ${y + dy * k}V${y}H${x + dx * k}"/>`).join("");
-    const plateMark = w.section === "printmaking"
-      ? `<rect x="${W * 0.12}" y="${H * 0.12}" width="${W * 0.76}" height="${H * 0.76}" fill="#f4efe3" stroke="#08306b" stroke-opacity=".22" stroke-width="2"/>`
-      : "";
-    const fs = 40;
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Image to come" preserveAspectRatio="xMidYMid slice">
-      <rect width="${W}" height="${H}" fill="${fill}"/>${plateMark}
-      <g fill="none" stroke="#08306b" stroke-opacity=".45" stroke-width="2">${crop}</g>
-      <text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#08306b" fill-opacity=".55"
-        font-family="Libre Franklin, sans-serif" font-size="${fs}" font-weight="500" letter-spacing="1.5">${esc(w.id)}</text>
-      <text x="${W / 2}" y="${H / 2 + fs * 1.4}" text-anchor="middle" fill="#08306b" fill-opacity=".4"
-        font-family="Libre Franklin, sans-serif" font-size="${fs * 0.55}" letter-spacing="3">IMAGE TO COME</text>
-    </svg>`;
+    return `<div class="ph ph-${esc(w.section)}" role="img" aria-label="Image to come">
+      <i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i>
+      <span class="ph-id num">${esc(w.id)}</span><span class="ph-note">Image to come</span>
+    </div>`;
   }
 
   function plate(w, { eager = false } = {}) {
@@ -172,6 +157,7 @@
     const k = known ? key : "paintings";
     const fromWork = lastWorkId;
 
+    document.body.dataset.view = k === "info" ? "info" : id ? "work" : "wall";
     if (k === "info") renderInfo();
     else if (id) renderWork(k, id);
     else renderWall(k);
