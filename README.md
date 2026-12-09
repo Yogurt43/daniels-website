@@ -42,4 +42,8 @@ npx wrangler pages deploy --branch main
 
 Daniel's content does not need a deploy; it changes the moment he saves.
 
-To change the studio password: `npx wrangler pages secret put ADMIN_PASSWORD --project-name daniels-website`, then deploy once.
+## Studio password
+
+Daniel changes it himself in the studio (Info tab, "Studio password"). Only a salted PBKDF2 hash is stored, in KV under the key `auth`; changing it signs out every other browser.
+
+Until he sets one, the starter password is the `ADMIN_PASSWORD` secret. If he forgets his, delete the `auth` key (`npx wrangler kv key delete --binding DATA auth --remote`) and the starter password works again.

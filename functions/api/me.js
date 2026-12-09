@@ -1,4 +1,5 @@
-import { isSignedIn, json } from "../_lib/auth.js";
+import { isSignedIn, usingStarter, json } from "../_lib/auth.js";
 export async function onRequestGet({ request, env }) {
-  return json({ signedIn: await isSignedIn(request, env) });
+  const signedIn = await isSignedIn(request, env);
+  return json({ signedIn, starter: signedIn ? await usingStarter(env) : undefined });
 }

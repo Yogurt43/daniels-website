@@ -20,6 +20,7 @@
   const touch = matchMedia("(hover: none)").matches;
   const CLICK = touch ? "Tap" : "Click";
   let doc = null;
+  let starter = false;
   let tab = "home";
   let dragging = false;
 
@@ -117,6 +118,16 @@
 
   function render() {
     renderTabs();
+    let warn = $("#starter-warn");
+    if (starter && tab !== "info") {
+      if (!warn) {
+        warn = document.createElement("div");
+        warn.id = "starter-warn"; warn.className = "notice notice-pw";
+        warn.innerHTML = '<p>You are still using the starter password. Choose your own so only you can change your website.</p><button type="button" class="btn">Choose a password</button>';
+        warn.querySelector("button").addEventListener("click", () => { tab = "info"; render(); $("#pw-new")?.scrollIntoView({ block: "center" }); $("#pw-current")?.focus(); });
+        $("#tabs").after(warn);
+      }
+    } else warn?.remove();
     document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = doc.site.name || "Studio"));
     if (tab === "home") renderHome();
     else if (tab === "info") renderInfo();
@@ -284,7 +295,33 @@
           <p class="help">Leave an empty line between paragraphs.</p></div>
         <div class="field"><label for="f-cv">CV</label><textarea id="f-cv" data-site="cv" rows="12" placeholder="Education:&#10;2027  BFA, School, City&#10;&#10;Exhibitions:&#10;2026  Show title, Gallery, New York">${esc(s.cv)}</textarea>
           <p class="help">Put each heading on its own line ending with a colon, like <em>Exhibitions:</em>, then one entry per line under it.</p></div>
-      </div>`;
+      </div>
+      <form class="form pw-form" id="pw-form" autocomplete="on">
+        <h2 class="subhead">Studio password</h2>
+        ${starter ? '<p class="help pw-note">You are using the starter password. Pick one only you know.</p>' : ""}
+        <input type="text" name="username" autocomplete="username" value="studio" hidden>
+        <div class="field"><label for="pw-current">Current password</label><input id="pw-current" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="pw-new">New password</label><input id="pw-new" type="password" autocomplete="new-password" minlength="6" required>
+          <p class="help">At least 6 characters.</p></div>
+        <label class="check"><input type="checkbox" id="pw-show"> Show passwords</label>
+        <p class="pw-msg" id="pw-msg" role="status"></p>
+        <div><button type="submit" class="btn btn-main">Change password</button></div>
+      </form>`;
+    $("#pw-show").addEventListener("change", (e) => { ["#pw-current", "#pw-new"].forEach((id) => ($(id).type = e.target.checked ? "text" : "password")); });
+    $("#pw-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = $("#pw-msg"), btn = e.submitter;
+      btn.disabled = true; msg.className = "pw-msg"; msg.textContent = "Changing…";
+      try {
+        await api("/api/password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ current: $("#pw-current").value, next: $("#pw-new").value }) });
+        starter = false;
+        $("#pw-current").value = ""; $("#pw-new").value = "";
+        msg.className = "pw-msg ok"; msg.textContent = "Password changed. Use the new one next time you sign in.";
+        $(".pw-note")?.remove();
+      } catch (err) {
+        if (err.message !== "signed out") { msg.className = "pw-msg error"; msg.textContent = err.message; }
+      } finally { btn.disabled = false; }
+    });
     $("#view").addEventListener("input", onInfoInput);
   }
   function onInfoInput(e) {
@@ -389,6 +426,8 @@
     try {
       const res = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) });
       if (!res.ok) { $("#login-error").textContent = (await res.json().catch(() => ({}))).error || "That password isn't right."; return; }
+      const me = await fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).catch(() => ({}));
+      starter = !!me.starter;
       await start();
       if (dirty) save();
     } finally { btn.disabled = false; btn.textContent = "Open studio"; }
@@ -411,5 +450,5 @@
     render();
   }
 
-  fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then((m) => (m.signedIn ? start() : showLogin())).catch(() => showLogin("The studio can't be reached right now."));
+  fetch("/api/me", { cache: "no-store" }).then((r) => r.json()).then((m) => { starter = !!m.starter; return m.signedIn ? start() : showLogin(); }).catch(() => showLogin("The studio can't be reached right now."));
 })();
