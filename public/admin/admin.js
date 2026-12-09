@@ -167,7 +167,7 @@
       try {
         const p = await uploadOne(files[i]);
         if (target === "home") {
-          doc.cover = { image: p.image, thumb: p.thumb, ratio: p.ratio, text: "" };
+          doc.cover = { image: p.image, thumb: p.thumb, ratio: p.ratio };
         } else {
           const year = String(new Date().getFullYear());
           const w = { id: nextId(year), section: target, title: "Untitled", date: year, medium: "", dimensions: "", note: "", ...p };
@@ -254,7 +254,6 @@
       <div class="view-head"><div><h1>Home picture</h1><p>The one picture people see first. ${touch ? "Tap" : "Click"} any work below to use it instead.</p></div></div>
       <div class="cover-now">${now}</div>
       ${w ? `<p class="cover-cap"><em>${esc(w.title || "Untitled")}</em> · ${esc(caption(w))}</p>` : ""}
-      ${c && !c.id ? `<div class="field cover-text"><label for="cover-text">Text under the picture (optional)</label><input id="cover-text" type="text" value="${esc(c.text)}" placeholder="Installation view, show title, gallery, year"></div>` : ""}
       <h2 class="subhead">Use a photo that isn't one of your works</h2>
       ${dropZone("Add a photo for the home page", touch ? "Tap to choose a photo" : "Drop a photo here, or click to choose one")}
       <h2 class="subhead">Or pick one of your works</h2>
@@ -263,7 +262,6 @@
           <div class="meta"><div class="t">${esc(x.title || "Untitled")}</div><div class="d">${esc(caption(x))}</div></div>
           <span class="add">Use</span><button type="button" class="edit" aria-label="Use ${esc(x.title || "Untitled")} as the home picture"></button></li>`).join("")}</ul>`;
     wireDrop("home");
-    $("#cover-text")?.addEventListener("input", (e) => { doc.cover.text = e.target.value; changed(); });
     $(".pick").addEventListener("click", (e) => {
       const k = e.target.closest("[data-use]");
       if (k) { doc.cover = { id: k.dataset.use }; changed(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); toast("Home picture changed."); }

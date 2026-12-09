@@ -60,7 +60,7 @@
   function renderHome() {
     if (!COVER) { main.innerHTML = `<h1 class="visually-hidden">${esc(name)}</h1>`; return; }
     main.innerHTML = `<h1 class="visually-hidden">${esc(name)}</h1>
-      <figure class="cover" style="--r:${COVER.ratio > 0 ? COVER.ratio : 0.8}">${picture(COVER, true)}${COVER.id ? caption(COVER) : COVER.text ? `<figcaption><span>${esc(COVER.text)}</span></figcaption>` : ""}</figure>`;
+      <figure class="cover" style="--r:${COVER.ratio > 0 ? COVER.ratio : 0.8}">${picture(COVER, true)}</figure>`;
   }
 
   function renderYear(key, year) {
