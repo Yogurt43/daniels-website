@@ -7,7 +7,7 @@
     { key: "printmaking", name: "Printmaking" },
     { key: "archive", name: "Archive" },
   ];
-  const TABS = [{ key: "home", name: "Home picture" }, ...SECTIONS, { key: "info", name: "Info" }];
+  const TABS = [{ key: "home", name: "Home picture" }, ...SECTIONS, { key: "info", name: "Info" }, { key: "settings", name: "Settings" }];
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -119,18 +119,19 @@
   function render() {
     renderTabs();
     let warn = $("#starter-warn");
-    if (starter && tab !== "info") {
+    if (starter && tab !== "settings") {
       if (!warn) {
         warn = document.createElement("div");
         warn.id = "starter-warn"; warn.className = "notice notice-pw";
         warn.innerHTML = '<p>You are still using the starter password. Choose your own so only you can change your website.</p><button type="button" class="btn">Choose a password</button>';
-        warn.querySelector("button").addEventListener("click", () => { tab = "info"; render(); $("#pw-new")?.scrollIntoView({ block: "center" }); $("#pw-current")?.focus(); });
+        warn.querySelector("button").addEventListener("click", () => { tab = "settings"; render(); $("#pw-current")?.focus(); });
         $("#tabs").after(warn);
       }
     } else warn?.remove();
     document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = doc.site.name || "Studio"));
     if (tab === "home") renderHome();
     else if (tab === "info") renderInfo();
+    else if (tab === "settings") renderSettings();
     else renderSection(tab);
   }
 
@@ -158,7 +159,7 @@
   // Dropping anywhere on the page counts too.
   document.addEventListener("dragover", (e) => { if (e.dataTransfer?.types?.includes("Files")) e.preventDefault(); });
   document.addEventListener("drop", (e) => {
-    if (!e.dataTransfer?.files?.length || e.target.closest("[data-drop]") || tab === "info") return;
+    if (!e.dataTransfer?.files?.length || e.target.closest("[data-drop]") || tab === "info" || tab === "settings") return;
     e.preventDefault();
     addPhotos([...e.dataTransfer.files].filter((f) => f.type.startsWith("image/")), tab);
   });
@@ -295,9 +296,14 @@
           <p class="help">Leave an empty line between paragraphs.</p></div>
         <div class="field"><label for="f-cv">CV</label><textarea id="f-cv" data-site="cv" rows="12" placeholder="Education:&#10;2027  BFA, School, City&#10;&#10;Exhibitions:&#10;2026  Show title, Gallery, New York">${esc(s.cv)}</textarea>
           <p class="help">Put each heading on its own line ending with a colon, like <em>Exhibitions:</em>, then one entry per line under it.</p></div>
-      </div>
+      </div>`;
+    $("#view").addEventListener("input", onInfoInput);
+  }
+  function renderSettings() {
+    $("#view").innerHTML = `
+      <div class="view-head"><div><h1>Settings</h1><p>Change your studio password whenever you like.</p></div></div>
       <form class="form pw-form" id="pw-form" autocomplete="on">
-        <h2 class="subhead">Studio password</h2>
+        <h2 class="subhead">Change password</h2>
         ${starter ? '<p class="help pw-note">You are using the starter password. Pick one only you know.</p>' : ""}
         <input type="text" name="username" autocomplete="username" value="studio" hidden>
         <div class="field"><label for="pw-current">Current password</label><input id="pw-current" type="password" autocomplete="current-password" required></div>
@@ -322,7 +328,6 @@
         if (err.message !== "signed out") { msg.className = "pw-msg error"; msg.textContent = err.message; }
       } finally { btn.disabled = false; }
     });
-    $("#view").addEventListener("input", onInfoInput);
   }
   function onInfoInput(e) {
     const f = e.target.closest("[data-site]");
