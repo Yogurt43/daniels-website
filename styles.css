@@ -272,13 +272,13 @@ main { flex: 1; outline: none; }
 /* ---------- Home: selected works in one column ---------- */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .selected {
-  width: min(100%, 1040px);
+  width: min(100%, calc(1000px + var(--side) * 2));
   margin: 0 auto;
   padding: calc(var(--u) * 8) var(--side) calc(var(--u) * 16);
-  display: flex; flex-direction: column; gap: calc(var(--u) * 20);
+  display: flex; flex-direction: column; gap: calc(var(--u) * 5);
 }
 .sel { margin: 0; }
-.sel-plate { display: block; width: min(100%, calc(66vh * var(--r))); }
+.sel-plate { display: block; width: 100%; }
 .sel .plate { width: 100%; }
 .sel-plate .plate { transition: none; }
 .sel figcaption {
@@ -338,7 +338,7 @@ body[data-view="work"] .keys { display: inline; }
   .tabs a { padding: calc(var(--u) * 1.25) calc(var(--u) * 1.5) 0; flex: none; }
   .index-line { padding-top: calc(var(--u) * 3); padding-bottom: calc(var(--u) * 2); }
   .wall { row-gap: calc(var(--u) * 4); }
-  .selected { padding-top: calc(var(--u) * 5); gap: calc(var(--u) * 10); }
+  .selected { padding-top: calc(var(--u) * 4); gap: calc(var(--u) * 4); }
   .work, .info { grid-template-columns: 1fr; padding-top: calc(var(--u) * 3); }
   .work .stage { height: min(70dvh, calc((100vw - var(--side) * 2) / var(--r))); min-height: 0; }
   .record { position: static; }
