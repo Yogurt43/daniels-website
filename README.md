@@ -1,6 +1,6 @@
 # Daniel's website
 
-Portfolio site for Daniel Onofreichuk Demyan: a home page, paintings, drawings, printmaking, an archive and an Info page.
+Portfolio site for Daniel Onofreichuk Demyan: one picture on the home page, a plain list on the left (each category broken down by year), and an Info page. Clicking his name always returns home. Nothing pops up.
 
 Live at https://daniels-website.pages.dev. Hosted free on Cloudflare Pages.
 
@@ -9,9 +9,10 @@ Live at https://daniels-website.pages.dev. Hosted free on Cloudflare Pages.
 Everything on the site is edited at **https://daniels-website.pages.dev/admin** with the studio password.
 
 - **Add work:** open a section (Paintings, Drawings…) and drop photos on the big box, or click it and choose them. Then click the new work to give it a title, year, medium and size.
-- **Change the order:** drag the works around. On a phone, press and hold first.
+- **Years:** the website groups each category by the year typed on each work. The list on the left fills itself in.
+- **Change the order:** drag the works around within a year. On a phone, press and hold first.
 - **Edit or delete:** click a work.
-- **Home page:** the Home tab lists what's on the front page. Drag the dots to reorder, use the × to take something off, add one of your works with "Add", or drop in a photo that only belongs on the home page (an installation view) and write a line under it.
+- **Home picture:** the first tab. Click any work to make it the home picture, or drop in a photo that isn't one of your works (an installation view) and write a line under it. Inside a work there is also a "Use as the home picture" button.
 - **Info page:** name, born, based, email, statement and CV. It saves as you type.
 
 Everything saves by itself. The top of the studio says "Saved" when it's done.

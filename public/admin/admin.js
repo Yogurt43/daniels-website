@@ -7,7 +7,7 @@
     { key: "printmaking", name: "Printmaking" },
     { key: "archive", name: "Archive" },
   ];
-  const TABS = [{ key: "home", name: "Home" }, ...SECTIONS, { key: "info", name: "Info" }];
+  const TABS = [{ key: "home", name: "Home picture" }, ...SECTIONS, { key: "info", name: "Info" }];
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -92,7 +92,8 @@
 
   // ---------- Small helpers ----------
   const worksIn = (key) => doc.works.filter((w) => w.section === key);
-  const onHome = (id) => doc.home.some((h) => h.id === id);
+  const isCover = (id) => doc.cover && doc.cover.id === id;
+  const yearLabel = (w) => (String(w.date || "").match(/\d{4}/) || ["Undated"])[0];
   const yearOf = (d) => (String(d || "").match(/\d{4}/) || [String(new Date().getFullYear())])[0];
   function nextId(date) {
     const y = yearOf(date);
@@ -105,7 +106,7 @@
   // ---------- Tabs ----------
   function renderTabs() {
     $("#tabs").innerHTML = TABS.map((t) => {
-      const n = SECTIONS.some((s) => s.key === t.key) ? worksIn(t.key).length : t.key === "home" ? doc.home.length : null;
+      const n = SECTIONS.some((s) => s.key === t.key) ? worksIn(t.key).length : null;
       return `<button type="button" role="tab" data-tab="${t.key}" aria-selected="${t.key === tab}">${t.name}${n !== null ? `<span class="n">${n}</span>` : ""}</button>`;
     }).join("");
   }
@@ -153,19 +154,20 @@
 
   async function addPhotos(files, target) {
     if (!files.length) return;
-    const list = target === "home" ? $(".home-list") : $(".cards");
+    if (target === "home") files = files.slice(0, 1);
+    const list = target === "home" ? $(".cover-now") : $(".cards");
     const made = [];
     for (let i = 0; i < files.length; i++) {
       const temp = document.createElement("li");
-      temp.className = target === "home" ? "row" : "card uploading";
+      temp.className = target === "home" ? "uploading-note" : "card uploading";
       temp.innerHTML = target === "home"
-        ? `<span></span><div class="pic"><span class="ph">…</span></div><div>Adding photo ${i + 1} of ${files.length}…</div><span></span>`
+        ? "Adding photo…"
         : `<div class="thumb">Adding ${i + 1} of ${files.length}…</div><div class="meta"><span class="d">${esc(files[i].name)}</span></div>`;
       list?.appendChild(temp);
       try {
         const p = await uploadOne(files[i]);
         if (target === "home") {
-          doc.home.push({ key: `h-${Date.now().toString(36)}${i}`, image: p.image, thumb: p.thumb, ratio: p.ratio, text: "" });
+          doc.cover = { image: p.image, thumb: p.thumb, ratio: p.ratio, text: "" };
         } else {
           const year = String(new Date().getFullYear());
           const w = { id: nextId(year), section: target, title: "Untitled", date: year, medium: "", dimensions: "", note: "", ...p };
@@ -183,41 +185,46 @@
     else if (made.length > 1) toast(`${made.length} photos added. ${CLICK} each one to give it a title.`);
   }
 
-  // ---------- A section: drop, drag, click ----------
+  // ---------- A section: grouped by year, as on the website ----------
   function renderSection(key) {
     const name = SECTIONS.find((s) => s.key === key).name;
     const list = worksIn(key);
-    const samples = doc.works.filter((w) => w.placeholder).length + doc.home.filter((h) => h.placeholder).length;
+    const groups = [...new Set(list.map(yearLabel))].sort((a, b) => (a === "Undated") - (b === "Undated") || b.localeCompare(a));
+    const samples = doc.works.filter((w) => w.placeholder).length;
     $("#view").innerHTML = `
       ${samples ? `<div class="notice"><p>The website still shows <strong>${samples} sample works</strong> that stand in until your own are added.</p>
         <button type="button" class="btn" data-clear-samples>Remove all samples</button></div>` : ""}
-      <div class="view-head"><div><h1>${name}</h1><p>${touch ? "Press and hold a work, then drag it to change the order. Tap one to edit it." : "Drag works to change their order on the website. Click one to edit it."}</p></div></div>
+      <div class="view-head"><div><h1>${name}</h1><p>${touch
+        ? "The website shows these by year. Press and hold a work, then drag it to change the order. Tap one to edit it."
+        : "The website shows these by year. Drag works to change the order. Click one to edit it."}</p></div></div>
       ${dropZone(`Add photos to ${name}`, touch ? "Tap to choose photos" : "Drop photos here, or click to choose them")}
       ${list.length ? "" : `<p class="empty-note">No ${name.toLowerCase()} yet.</p>`}
-      <ul class="cards">${list.map((w) => `
+      ${groups.map((y) => `<h2 class="year">${y}</h2><ul class="cards" data-year="${y}">${list.filter((w) => yearLabel(w) === y).map((w) => `
         <li class="card" data-id="${esc(w.id)}">
-          ${onHome(w.id) ? '<span class="badge">On home</span>' : ""}
+          ${isCover(w.id) ? '<span class="badge">Home picture</span>' : ""}
           <div class="thumb">${thumbHTML(w)}</div>
           <div class="meta"><div class="t">${esc(w.title || "Untitled")}</div><div class="d">${esc(caption(w))}</div></div>
           <button type="button" class="edit" aria-label="Edit ${esc(w.title || "Untitled")}, ${esc(w.date)}"></button>
-        </li>`).join("")}</ul>`;
+        </li>`).join("")}</ul>`).join("")}`;
     wireDrop(key);
     wireSamples();
-    const ul = $(".cards");
-    ul.addEventListener("click", (e) => {
-      if (dragging) return;
-      const c = e.target.closest(".card[data-id]");
-      if (c) openSheet(c.dataset.id);
-    });
-    Sortable.create(ul, {
-      animation: 180, delay: 160, delayOnTouchOnly: true, forceFallback: true, fallbackTolerance: 4, ghostClass: "sortable-ghost", chosenClass: "sortable-chosen",
-      onStart: () => (dragging = true),
-      onEnd: () => {
-        setTimeout(() => (dragging = false), 50);
-        const ids = [...ul.querySelectorAll(".card[data-id]")].map((c) => c.dataset.id);
-        doc.works = doc.works.filter((w) => w.section !== key).concat(ids.map((id) => doc.works.find((w) => w.id === id)));
-        changed();
-      },
+    $("#view").querySelectorAll(".cards").forEach((ul) => {
+      ul.addEventListener("click", (e) => {
+        if (dragging) return;
+        const c = e.target.closest(".card[data-id]");
+        if (c) openSheet(c.dataset.id);
+      });
+      Sortable.create(ul, {
+        animation: 180, delay: 160, delayOnTouchOnly: true, forceFallback: true, fallbackTolerance: 4,
+        ghostClass: "sortable-ghost", chosenClass: "sortable-chosen",
+        onStart: () => (dragging = true),
+        onEnd: () => {
+          setTimeout(() => (dragging = false), 50);
+          const ids = [...$("#view").querySelectorAll(".card[data-id]")].map((c) => c.dataset.id);
+          doc.works = doc.works.filter((w) => w.section !== key).concat(ids.map((id) => doc.works.find((w) => w.id === id)));
+          changed();
+        },
+      });
     });
   }
 
@@ -231,55 +238,35 @@
       }
       const gone = new Set(doc.works.filter((w) => w.placeholder).map((w) => w.id));
       doc.works = doc.works.filter((w) => !w.placeholder);
-      doc.home = doc.home.filter((h) => !h.placeholder && !(h.id && gone.has(h.id)));
+      if (doc.cover && (doc.cover.placeholder || gone.has(doc.cover.id))) doc.cover = null;
       changed(); render(); toast("Samples removed.");
     });
   }
 
-  // ---------- Home ----------
+  // ---------- Home: one picture ----------
+  function coverWork() { return doc.cover && doc.cover.id ? doc.works.find((w) => w.id === doc.cover.id) : null; }
   function renderHome() {
-    const rows = doc.home.map((h, i) => {
-      const w = h.id ? doc.works.find((x) => x.id === h.id) : null;
-      if (h.id && !w) return "";
-      const pic = w ? thumbHTML(w) : h.image ? `<img src="${esc(h.thumb || h.image)}" alt="">` : '<span class="ph">Sample</span>';
-      const body = w
-        ? `<div><div class="t">${esc(w.title || "Untitled")}</div><div class="d">${esc(caption(w))}</div></div>`
-        : `<textarea data-text="${i}" rows="2" placeholder="Text under this photo, e.g. Installation view, show title, gallery, year">${esc(h.text)}</textarea>`;
-      return `<li class="row" data-i="${i}"><span class="grip" aria-label="Drag to move">${ICON.grip}</span><div class="pic">${pic}</div>${body}
-        <button type="button" class="icon-btn" data-remove="${i}" aria-label="Take off the home page">${ICON.x}</button></li>`;
-    }).join("");
-    const rest = doc.works.filter((w) => !onHome(w.id));
+    const c = doc.cover, w = coverWork();
+    const now = w ? (w.image ? `<img src="${esc(w.image)}" alt="">` : '<span class="ph">This work has no photo yet</span>')
+      : c && c.image ? `<img src="${esc(c.image)}" alt="">` : '<span class="ph">No home picture yet</span>';
+    const others = doc.works.filter((x) => !isCover(x.id));
     $("#view").innerHTML = `
-      <div class="view-head"><div><h1>Home page</h1><p>These show on the front page, top to bottom. Drag the dots to change the order.</p></div></div>
-      <ul class="home-list">${rows || '<p class="empty-note">Nothing on the home page yet. Add works below.</p>'}</ul>
-      <h2 class="subhead">Add a photo just for the home page</h2>
-      ${dropZone("Add an installation view or any other photo", "It shows on the home page only, with a line of text under it")}
-      <h2 class="subhead">Add one of your works</h2>
-      ${rest.length ? `<ul class="cards pick">${rest.map((w) => `
-        <li class="card" data-add="${esc(w.id)}"><div class="thumb">${thumbHTML(w)}</div>
-          <div class="meta"><div class="t">${esc(w.title || "Untitled")}</div><div class="d">${esc(caption(w))}</div></div>
-          <span class="add">Add</span><button type="button" class="edit" aria-label="Add ${esc(w.title || "Untitled")} to the home page"></button></li>`).join("")}</ul>`
-        : '<p class="empty-note">Every work is already on the home page.</p>'}`;
+      <div class="view-head"><div><h1>Home picture</h1><p>The one picture people see first. ${touch ? "Tap" : "Click"} any work below to use it instead.</p></div></div>
+      <div class="cover-now">${now}</div>
+      ${w ? `<p class="cover-cap"><em>${esc(w.title || "Untitled")}</em> · ${esc(caption(w))}</p>` : ""}
+      ${c && !c.id ? `<div class="field cover-text"><label for="cover-text">Text under the picture (optional)</label><input id="cover-text" type="text" value="${esc(c.text)}" placeholder="Installation view, show title, gallery, year"></div>` : ""}
+      <h2 class="subhead">Use a photo that isn't one of your works</h2>
+      ${dropZone("Add a photo for the home page", touch ? "Tap to choose a photo" : "Drop a photo here, or click to choose one")}
+      <h2 class="subhead">Or pick one of your works</h2>
+      <ul class="cards pick">${others.map((x) => `
+        <li class="card" data-use="${esc(x.id)}"><div class="thumb">${thumbHTML(x)}</div>
+          <div class="meta"><div class="t">${esc(x.title || "Untitled")}</div><div class="d">${esc(caption(x))}</div></div>
+          <span class="add">Use</span><button type="button" class="edit" aria-label="Use ${esc(x.title || "Untitled")} as the home picture"></button></li>`).join("")}</ul>`;
     wireDrop("home");
-    const ul = $(".home-list");
-    ul.addEventListener("click", (e) => {
-      const r = e.target.closest("[data-remove]");
-      if (r) { doc.home.splice(Number(r.dataset.remove), 1); changed(); render(); }
-    });
-    ul.addEventListener("input", (e) => {
-      const t = e.target.closest("[data-text]");
-      if (t) { doc.home[Number(t.dataset.text)].text = t.value; changed(); }
-    });
-    Sortable.create(ul, {
-      animation: 180, handle: ".grip", forceFallback: true, ghostClass: "sortable-ghost", chosenClass: "sortable-chosen",
-      onEnd: () => {
-        const order = [...ul.querySelectorAll(".row[data-i]")].map((r) => doc.home[Number(r.dataset.i)]);
-        doc.home = order; changed(); render();
-      },
-    });
-    $(".pick")?.addEventListener("click", (e) => {
-      const c = e.target.closest("[data-add]");
-      if (c) { doc.home.push({ id: c.dataset.add }); changed(); render(); toast("Added to the home page."); }
+    $("#cover-text")?.addEventListener("input", (e) => { doc.cover.text = e.target.value; changed(); });
+    $(".pick").addEventListener("click", (e) => {
+      const k = e.target.closest("[data-use]");
+      if (k) { doc.cover = { id: k.dataset.use }; changed(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); toast("Home picture changed."); }
     });
   }
 
@@ -327,7 +314,7 @@
         <div class="field"><label for="e-dim">Size</label><input id="e-dim" type="text" data-f="dimensions" value="${esc(w.dimensions)}" placeholder="48 × 36 in."></div>
         <div class="field"><label for="e-note">Note <span style="font-weight:400;color:var(--ink-2)">(optional)</span></label><input id="e-note" type="text" data-f="note" value="${esc(w.note)}" placeholder="Edition of 10, series name, collection…"></div>
         <div class="field"><label for="e-section">Shown under</label><select id="e-section" data-f="section">${SECTIONS.map((s) => `<option value="${s.key}" ${s.key === w.section ? "selected" : ""}>${s.name}</option>`).join("")}</select></div>
-        <label class="check"><input type="checkbox" data-home ${onHome(w.id) ? "checked" : ""}> Show on the home page</label>
+        <button type="button" class="btn" data-cover ${isCover(w.id) ? "disabled" : ""}>${isCover(w.id) ? "This is the home picture" : "Use as the home picture"}</button>
         <div class="sheet-actions">
           <button type="button" class="btn" data-replace>${w.image ? "Replace photo" : "Add photo"}</button>
           <button type="button" class="btn btn-danger" data-delete>Delete</button>
@@ -357,11 +344,7 @@
     const w = doc.works.find((x) => x.id === sheetId);
     if (!w) return;
     if (e.target.matches("[data-f='section']")) { tab = w.section; }
-    if (e.target.matches("[data-home]")) {
-      if (e.target.checked) { if (!onHome(w.id)) doc.home.push({ id: w.id }); }
-      else doc.home = doc.home.filter((h) => h.id !== w.id);
-      changed();
-    }
+
   });
   $("#sheet").addEventListener("click", async (e) => {
     if (e.target.closest("[data-close]")) return closeSheet();
@@ -369,11 +352,13 @@
     if (del) {
       if (!del.classList.contains("really")) { del.classList.add("really"); del.textContent = "Yes, delete it"; return; }
       doc.works = doc.works.filter((w) => w.id !== sheetId);
-      doc.home = doc.home.filter((h) => h.id !== sheetId);
+      if (isCover(sheetId)) doc.cover = null;
       changed(); closeSheet(); toast("Work deleted.");
       return;
     }
     if (e.target.closest("[data-replace]")) $("#file-replace").click();
+    const cv = e.target.closest("[data-cover]");
+    if (cv && !cv.disabled) { doc.cover = { id: sheetId }; changed(); cv.disabled = true; cv.textContent = "This is the home picture"; }
   });
   $("#file-replace").addEventListener("change", async (e) => {
     const file = e.target.files[0];
@@ -421,7 +406,9 @@
       const res = await fetch("/api/site", { cache: "no-store" });
       doc = res.ok ? await res.json() : { version: 1, site: { name: "Daniel Onofreichuk Demyan" }, works: [], home: [] };
     }
-    doc.site ||= {}; doc.works ||= []; doc.home ||= [];
+    doc.site ||= {}; doc.works ||= [];
+    if (doc.cover === undefined) doc.cover = (doc.home || [])[0] || null;
+    doc.home = [];
     $("#login").hidden = true; $("#studio").hidden = false;
     render();
   }

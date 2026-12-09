@@ -267,3 +267,17 @@ main { padding: calc(var(--u) * 4) var(--side) calc(var(--u) * 12); max-width: 1
 @media (prefers-reduced-motion: reduce) {
   .sheet, .sheet-back, .toast { animation: none; }
 }
+
+/* Year headings inside a section */
+.year { margin: calc(var(--u) * 4) 0 calc(var(--u) * 1.5); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.year:first-of-type { margin-top: 0; }
+
+/* Home picture */
+.cover-now { display: grid; place-items: center; max-width: 720px; min-height: 240px; background: var(--card-deep); border: 1px solid var(--rule-faint); }
+.cover-now img { max-width: 100%; max-height: 60vh; object-fit: contain; }
+.cover-now .ph { color: var(--ink-2); padding: calc(var(--u) * 6); }
+.cover-cap { margin: calc(var(--u) * 1.5) 0 0; color: var(--ink-2); }
+.cover-cap em { color: var(--ink); }
+.cover-text { max-width: 720px; margin-top: calc(var(--u) * 2); }
+.uploading-note { padding: calc(var(--u) * 4); color: var(--ink-2); }
+.btn:disabled { opacity: 0.6; cursor: default; }

@@ -5,7 +5,7 @@ const MAX = 900_000; // bytes of JSON; a few thousand works
 
 const imageKeys = (doc) => {
   const keys = new Set();
-  for (const w of [...(doc.works || []), ...(doc.home || [])]) {
+  for (const w of [...(doc.works || []), ...(doc.home || []), doc.cover || {}]) {
     for (const k of [w.image, w.thumb]) if (typeof k === "string" && k.startsWith("/img/")) keys.add(k.slice(5));
   }
   return keys;
@@ -28,7 +28,7 @@ export async function onRequestPut({ request, env }) {
   if (text.length > MAX) return json({ error: "Too much to save at once" }, 413);
   let doc;
   try { doc = JSON.parse(text); } catch { return json({ error: "Bad data" }, 400); }
-  if (!doc || typeof doc !== "object" || !Array.isArray(doc.works) || !Array.isArray(doc.home) || typeof doc.site !== "object") {
+  if (!doc || typeof doc !== "object" || !Array.isArray(doc.works) || typeof doc.site !== "object") {
     return json({ error: "Bad data" }, 400);
   }
   const before = await env.DATA.get(KEY, "json");

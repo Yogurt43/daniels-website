@@ -8,31 +8,19 @@
   <meta name="theme-color" content="#f4efe3">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the work</a>
-
-  <header class="bar">
-    <a class="wordmark" href="#/" data-nav>Daniel Onofreichuk Demyan</a>
-    <nav class="tabs" aria-label="Sections">
-      <a href="#/" data-section="home">Home</a>
-      <a href="#/paintings" data-section="paintings">Paintings<span class="count"></span></a>
-      <a href="#/drawings" data-section="drawings">Drawings<span class="count"></span></a>
-      <a href="#/printmaking" data-section="printmaking">Printmaking<span class="count"></span></a>
-      <a href="#/archive" data-section="archive">Archive<span class="count"></span></a>
-      <a href="#/info" data-section="info">Info</a>
-    </nav>
-  </header>
-
+  <aside class="side">
+    <div class="side-top">
+      <a class="name" href="#/" data-name>Daniel Onofreichuk Demyan</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+    <nav id="nav" aria-label="Work"></nav>
+  </aside>
   <main id="main" tabindex="-1"></main>
-
-  <footer class="foot">
-    <span>© <span data-year></span> <span data-name>Daniel Onofreichuk Demyan</span></span>
-    <span class="keys" aria-hidden="true">← → to step through work · Esc to return</span>
-  </footer>
-
-  <script src="seed.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="seed.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
