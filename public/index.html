@@ -8,19 +8,23 @@
   <meta name="theme-color" content="#f4efe3">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the work</a>
-  <aside class="side">
-    <div class="side-top">
-      <a class="name" href="#/" data-name>Daniel Onofreichuk Demyan</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    </div>
-    <nav id="nav" aria-label="Work"></nav>
-  </aside>
+  <header class="bar">
+    <a class="name" href="#/" data-name>Daniel Onofreichuk Demyan</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#/paintings" data-section="paintings">Paintings</a>
+      <a href="#/drawings" data-section="drawings">Drawings</a>
+      <a href="#/printmaking" data-section="printmaking">Printmaking</a>
+      <a href="#/archive" data-section="archive">Archive</a>
+      <a href="#/info" data-section="info">Info</a>
+    </nav>
+  </header>
+  <nav class="years" id="years" aria-label="Years" hidden></nav>
   <main id="main" tabindex="-1"></main>
-  <script src="seed.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="seed.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

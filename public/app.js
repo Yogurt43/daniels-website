@@ -8,8 +8,7 @@
     { key: "archive", name: "Archive" },
   ];
   const main = document.getElementById("main");
-  const nav = document.getElementById("nav");
-  const menuBtn = document.querySelector(".menu-btn");
+  const yearsNav = document.getElementById("years");
   let SITE = {}, WORKS = [], COVER = null;
   let name = "Daniel Onofreichuk Demyan";
 
@@ -32,16 +31,18 @@
     return ys.sort((a, b) => (a === "Undated") - (b === "Undated") || b.localeCompare(a));
   }
 
+  // Tabs on top; the chosen section's years appear in a row underneath.
   function renderNav(cur) {
-    nav.innerHTML = SECTIONS.map((s) => {
-      const ys = years(s.key);
-      if (!ys.length) return "";
-      return `<div class="group"><span class="cat">${s.name}</span>
-        <ul>${ys.map((y) => {
-          const here = cur.section === s.key && cur.year === y;
-          return `<li><a href="#/${s.key}/${y}"${here ? ' aria-current="page"' : ""}>${y}</a></li>`;
-        }).join("")}</ul></div>`;
-    }).join("") + `<div class="group"><a class="cat-link" href="#/info"${cur.info ? ' aria-current="page"' : ""}>Info</a></div>`;
+    const active = cur.info ? "info" : cur.section || "";
+    document.querySelectorAll(".tabs a").forEach((a) => {
+      if (a.dataset.section === active) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+      a.hidden = a.dataset.section !== "info" && !years(a.dataset.section).length;
+    });
+    if (!cur.section) { yearsNav.hidden = true; yearsNav.innerHTML = ""; return; }
+    yearsNav.hidden = false;
+    yearsNav.innerHTML = years(cur.section).map((y) =>
+      `<a href="#/${cur.section}/${y}"${y === cur.year ? ' aria-current="page"' : ""}>${y}</a>`).join("");
   }
 
   // A work's picture, or a plain stand-in until the photo exists.
@@ -100,14 +101,7 @@
     document.title = cur.info ? `Info · ${name}` : cur.section ? `${SECTIONS.find((s) => s.key === cur.section).name} ${cur.year} · ${name}` : name;
     document.body.dataset.view = cur.info ? "info" : cur.section ? "year" : "home";
     window.scrollTo(0, 0);
-    setMenu(false);
   }
-
-  function setMenu(open) {
-    menuBtn.setAttribute("aria-expanded", String(open));
-    document.body.classList.toggle("menu-open", open);
-  }
-  menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
 
   window.addEventListener("hashchange", route);
   fetch("/api/site", { cache: "no-cache" })

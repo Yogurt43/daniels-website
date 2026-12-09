@@ -25,7 +25,7 @@
   --ink: #08306b;
   --ink-2: #4a6489;
   --green: #87ab69;
-  --side-w: 240px;
+  --card: #ebe3d1;
   --pad: 40px;
   color-scheme: light;
 }
@@ -46,26 +46,40 @@ img { display: block; }
 .skip { position: absolute; left: 8px; top: -100px; z-index: 5; background: var(--ink); color: var(--paper); padding: 8px 16px; }
 .skip:focus { top: 8px; }
 
-/* ---------- The list on the left ---------- */
-.side {
-  position: fixed; top: 0; left: 0; bottom: 0;
-  width: var(--side-w);
-  padding: var(--pad);
-  overflow-y: auto;
+/* ---------- Top bar: name and drawer tabs ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  height: 64px; padding: 0 var(--pad);
+  background: var(--paper); border-bottom: 1px solid var(--ink);
 }
-.name { display: block; font-weight: 700; font-size: 15px; line-height: 1.3; letter-spacing: -0.005em; }
-.menu-btn { display: none; }
-nav { margin-top: 32px; }
-.group + .group { margin-top: 16px; }
-.cat { display: block; color: var(--ink-2); }
-nav ul { list-style: none; margin: 0; padding: 0 0 0 14px; }
-nav a { display: inline-block; padding: 1px 0; }
-nav a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.cat-link { font-weight: 400; }
+.name { align-self: flex-end; padding-bottom: 9px; font-weight: 700; font-size: 19px; line-height: 1; letter-spacing: -0.015em; white-space: nowrap; }
+.tabs { display: flex; align-items: flex-end; gap: 2px; margin-bottom: -1px; }
+.tabs a {
+  height: 40px; padding: 10px 16px 0;
+  font-size: 14px; font-weight: 500;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0;
+  transition: background-color 120ms linear;
+}
+.tabs a[hidden] { display: none; }
+.tabs a:hover { background: var(--card); }
+.tabs a[aria-current="page"] { background: var(--green); border-color: var(--ink); font-weight: 600; }
+
+/* Years for the chosen tab */
+.years {
+  position: sticky; top: 64px; z-index: 2;
+  display: flex; justify-content: flex-end; gap: 4px;
+  padding: 10px var(--pad);
+  background: var(--paper);
+  font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.years a { padding: 4px 10px; border-radius: 2px; color: var(--ink-2); }
+.years a:hover { color: var(--ink); background: var(--card); }
+.years a[aria-current="page"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--green); }
 
 /* ---------- Pictures ---------- */
-main { margin-left: var(--side-w); padding: var(--pad) var(--pad) 96px; outline: none; }
+main { padding: var(--pad) var(--pad) 96px; outline: none; }
+[data-view="year"] main { padding-top: 16px; }
 figure { margin: 0; }
 .pic { aspect-ratio: var(--r); background: var(--stand-in); }
 .pic img { width: 100%; height: 100%; object-fit: contain; }
@@ -75,14 +89,14 @@ figcaption .t { color: var(--ink); font-style: italic; }
 
 /* Home: one picture, alone, in the middle of the room. */
 .cover {
-  min-height: calc(100dvh - var(--pad) * 2);
+  min-height: calc(100dvh - 64px - var(--pad) * 2);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
-.cover .pic, .cover figcaption { width: min(100%, 980px, calc(74dvh * var(--r))); }
+.cover .pic, .cover figcaption { width: min(100%, 980px, calc(70dvh * var(--r))); }
 
 /* A year: the works one under another. */
 .column { display: flex; flex-direction: column; align-items: center; gap: 112px; padding-top: 8px; }
-.work { width: min(100%, 980px, calc(82dvh * var(--r, 1))); }
+.work { width: min(100%, 980px, calc(74dvh * var(--r, 1))); }
 .work .pic { width: 100%; }
 
 /* Info */
@@ -95,20 +109,18 @@ figcaption .t { color: var(--ink); font-style: italic; }
 .cv h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
 .cv p { margin: 0 0 4px; }
 
-/* ---------- Phones: the list folds away under "Menu" ---------- */
+/* ---------- Phones ---------- */
 @media (max-width: 800px) {
   :root { --pad: 20px; }
-  .side { position: sticky; z-index: 2; width: auto; bottom: auto; padding: 16px var(--pad); background: var(--paper); overflow: visible; }
-  .side-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  .menu-btn {
-    display: block; min-height: 40px; padding: 0 0 0 16px;
-    background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer;
-  }
-  nav { display: none; margin-top: 16px; padding-bottom: 8px; }
-  .menu-open nav { display: block; }
-  main { margin-left: 0; padding-top: 8px; }
-  .cover { min-height: calc(100dvh - 120px); }
+  .bar { height: auto; flex-direction: column; align-items: stretch; gap: 10px; padding-top: 16px; }
+  .name { font-size: 18px; padding-bottom: 0; align-self: flex-start; }
+  .tabs { justify-content: space-between; gap: 0; }
+  .tabs a { padding: 10px 6px 0; font-size: 13px; }
+  .years { top: 0; position: static; justify-content: flex-start; padding: 8px 14px; overflow-x: auto; }
+  .cover { min-height: calc(100dvh - 140px); }
   .cover .pic, .cover figcaption { width: 100%; }
   .column { gap: 64px; }
   .work { width: 100%; }
 }
+
+.years[hidden] { display: none; }
