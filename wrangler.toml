@@ -1,0 +1,7 @@
+name = "daniels-website"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "DATA"
+id = "6b8444e396e34fe5ae349932a5053371"

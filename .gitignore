@@ -3,3 +3,7 @@
 .impeccable/mocks/
 .impeccable/config.local.json
 .impeccable/round1.json
+.wrangler/
+.dev.vars
+node_modules/
+.studio-password

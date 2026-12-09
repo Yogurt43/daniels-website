@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Studio</title>
+  <meta name="theme-color" content="#f4efe3">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+  <!-- Sign in -->
+  <section class="login" id="login" hidden>
+    <form class="login-card" id="login-form">
+      <p class="login-name" data-name>Daniel Onofreichuk Demyan</p>
+      <h1>Studio</h1>
+      <label for="pw">Password</label>
+      <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus>
+      <p class="login-error" id="login-error" role="alert"></p>
+      <button class="btn btn-main" type="submit">Open studio</button>
+    </form>
+  </section>
+
+  <!-- Studio -->
+  <div class="studio" id="studio" hidden>
+    <header class="bar">
+      <div class="brand"><span data-name>Daniel Onofreichuk Demyan</span><span class="brand-tag">Studio</span></div>
+      <div class="bar-right">
+        <span class="save-state" id="save-state" aria-live="polite">Saved</span>
+        <a class="btn btn-quiet" href="/" target="_blank" rel="noopener">See the website</a>
+        <button class="btn btn-quiet" id="sign-out" type="button">Sign out</button>
+      </div>
+    </header>
+    <nav class="tabs" id="tabs" aria-label="Parts of the website"></nav>
+    <main id="view"></main>
+  </div>
+
+  <!-- Edit a work -->
+  <div class="sheet-back" id="sheet-back" hidden></div>
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></aside>
+
+  <input type="file" id="file-pick" accept="image/*" multiple hidden>
+  <input type="file" id="file-replace" accept="image/*" hidden>
+
+  <script src="sortable.min.js"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>

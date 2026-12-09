@@ -9,10 +9,19 @@
     { key: "archive", name: "Archive" },
     { key: "info", name: "Info" },
   ];
-  const SITE = window.SITE || {};
-  const WORKS = (window.WORKS || []).filter((w) => w && w.id && w.section);
+  // Content comes from the studio (/admin) through /api/site; seed.js is the
+  // fallback when that cannot be reached (for example opening the files directly).
+  let SITE = {};
+  let WORKS = [];
+  let HOME = [];
   const main = document.getElementById("main");
-  const name = SITE.name || "Daniel Onofreichuk Demyan";
+  let name = "Daniel Onofreichuk Demyan";
+  function load(doc) {
+    SITE = doc.site || {};
+    WORKS = (doc.works || []).filter((w) => w && w.id && w.section);
+    HOME = doc.home || [];
+    name = SITE.name || name;
+  }
   const ratios = new Map(); // measured from real images
 
   const esc = (s) =>
@@ -37,10 +46,11 @@
     </div>`;
   }
 
-  function plate(w, { eager = false } = {}) {
+  function plate(w, { eager = false, small = false } = {}) {
     if (!w.image) return placeholder(w);
+    const src = small && w.thumb ? w.thumb : w.image;
     const alt = `${w.title || "Untitled"}, ${w.date || ""}, ${w.medium || ""}`.replace(/, ,|, $/g, "");
-    return `<img src="${esc(w.image)}" alt="${esc(alt)}" data-id="${esc(w.id)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    return `<img src="${esc(src)}" alt="${esc(alt)}" data-id="${esc(w.id)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   }
 
   // Real images report their own proportions; the wall reflows once they do.
@@ -77,7 +87,7 @@
     const tiles = list.map((w, i) => `
       <li class="tile" style="--r:${ratioOf(w)}" data-r-for="${esc(w.id)}">
         <a href="#/${key}/${slug(w.id)}" aria-label="${esc(w.title || "Untitled")}, ${esc(w.date)}">
-          <div class="plate" style="--r:${ratioOf(w)}" data-r-for="${esc(w.id)}">${plate(w, { eager: i < 4 })}</div>
+          <div class="plate" style="--r:${ratioOf(w)}" data-r-for="${esc(w.id)}">${plate(w, { eager: i < 4, small: true })}</div>
           <div class="label">
             <span class="acc num">${esc(w.id)}</span>
             <span class="t">${esc(w.title || "Untitled")}</span>
@@ -128,9 +138,15 @@
   }
 
   function renderInfo() {
-    const paras = (SITE.statement || []).filter(Boolean);
-    const cv = (SITE.cv || []).filter((s) => s && s.heading);
-    const pending = !SITE.email && !cv.length;
+    const paras = String(SITE.statement || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    if (!paras.length) paras.push("Artist statement to come.");
+    // CV: a line ending in ":" starts a heading; the lines under it are its entries.
+    const cv = [];
+    String(SITE.cv || "").split("\n").map((l) => l.trim()).filter(Boolean).forEach((l) => {
+      if (/:$/.test(l)) cv.push({ heading: l.slice(0, -1), items: [] });
+      else (cv[cv.length - 1] || cv[cv.push({ heading: "CV", items: [] }) - 1]).items.push(l);
+    });
+    const pending = !cv.length;
     main.innerHTML = `
       <div class="index-line"><h1>Info</h1><span></span></div>
       <section class="info" aria-label="About ${esc(name)}">
@@ -152,7 +168,7 @@
 
   // Home: a few selected works in one quiet column, each with its caption.
   function renderHome() {
-    const items = (SITE.home || []).map((h) => {
+    const items = HOME.map((h) => {
       const w = h.id ? WORKS.find((x) => x.id === h.id) : null;
       if (h.id && !w) return "";
       if (w) {
@@ -169,7 +185,7 @@
         </figure>`;
       }
       // A free entry: an installation view or anything outside the catalogue.
-      const pseudo = { id: h.label || "Installation view", section: "archive", ratio: h.ratio || 1.5, image: h.image, title: h.text };
+      const pseudo = { id: h.key || "view", section: "archive", ratio: h.ratio || 1.5, image: h.image, title: h.text };
       return `<figure class="sel">
         <div class="sel-plate" style="--r:${pseudo.ratio}"><div class="plate" style="--r:${pseudo.ratio}">${plate(pseudo)}</div></div>
         ${h.text ? `<figcaption><p class="sel-text sel-text-only">${esc(h.text)}</p></figcaption>` : ""}
@@ -212,12 +228,15 @@
     lastWorkId = id || null;
   }
 
-  // Counts on the tabs.
-  document.querySelectorAll(".tabs a[data-section]").forEach((a) => {
-    const n = inSection(a.dataset.section).length;
-    const c = a.querySelector(".count");
-    if (c) c.textContent = n ? String(n) : "";
-  });
+  function counts() {
+    document.querySelectorAll(".tabs a[data-section]").forEach((a) => {
+      const n = inSection(a.dataset.section).length;
+      const c = a.querySelector(".count");
+      if (c) c.textContent = n ? String(n) : "";
+    });
+    document.querySelector(".wordmark").textContent = name;
+    document.querySelectorAll("[data-name]").forEach((el) => (el.textContent = name));
+  }
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
   // Keyboard: arrows step, Esc returns to the wall, 1–6 jump sections.
@@ -237,5 +256,8 @@
   });
 
   window.addEventListener("hashchange", route);
-  route();
+  fetch("/api/site", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .catch(() => window.SEED || {})
+    .then((doc) => { load(doc); counts(); route(); });
 })();

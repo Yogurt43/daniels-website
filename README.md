@@ -1,50 +1,44 @@
 # Daniel's website
 
-Portfolio site for Daniel Onofreichuk Demyan: paintings, drawings, printmaking, an archive, and an Info page.
+Portfolio site for Daniel Onofreichuk Demyan: a home page, paintings, drawings, printmaking, an archive and an Info page.
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies. Hosted on GitHub Pages.
+Live at https://daniels-website.pages.dev. Hosted free on Cloudflare Pages.
 
-## Adding work
+## For Daniel: the studio
 
-Everything on the site comes from `works.js`.
+Everything on the site is edited at **https://daniels-website.pages.dev/admin** with the studio password.
 
-1. Put the image in `assets/works/` (JPG or WebP, about 2000px on the long side, under 1 MB).
-2. Open `works.js` and add an entry, or replace one of the placeholder entries:
+- **Add work:** open a section (Paintings, Drawings…) and drop photos on the big box, or click it and choose them. Then click the new work to give it a title, year, medium and size.
+- **Change the order:** drag the works around. On a phone, press and hold first.
+- **Edit or delete:** click a work.
+- **Home page:** the Home tab lists what's on the front page. Drag the dots to reorder, use the × to take something off, add one of your works with "Add", or drop in a photo that only belongs on the home page (an installation view) and write a line under it.
+- **Info page:** name, born, based, email, statement and CV. It saves as you type.
 
-```js
-{ id: "DOD.2025.01", section: "paintings", title: "Title of the work", date: "2025",
-  medium: "Oil on linen", dimensions: "48 × 36 in.", image: "assets/works/dod-2025-01.jpg" },
-```
+Everything saves by itself. The top of the studio says "Saved" when it's done.
 
-- `section` is one of `paintings`, `drawings`, `printmaking`, `archive`.
-- `id` is the accession number shown on the site. Keep it unique.
-- `dimensions` and `note` (edition size, series) are optional.
-- Order in the list is the order on the wall.
-- Delete entries marked `placeholder: true` as real work replaces them.
+## How it works
 
-The statement, email and CV are at the top of `works.js` under `SITE`.
+- `public/` is the website and the studio (`public/admin/`). Plain HTML, CSS and JavaScript, no build step.
+- `functions/` are small Cloudflare Pages Functions: sign in (`/api/login`), the content (`/api/site`), photo upload (`/api/upload`) and photo serving (`/img/...`).
+- Content and photos live in Cloudflare KV (binding `DATA`), on the free tier. Photos are resized in the browser before upload (2400px and 900px JPEGs), and a photo nobody uses any more is deleted when the studio saves.
+- `public/seed.js` is a fallback copy of the starting content, used only if the API can't be reached.
 
-## Home page
-
-The home page shows a few selected works in one column, each with its caption. Pick them in `works.js` under `SITE.home`:
-
-```js
-home: [
-  { id: "DOD.2025.01" },                                  // a work, captioned from its entry
-  { id: "DOD.2024.02", text: "A line of description." },  // with text under the caption
-  { image: "assets/works/install.jpg", ratio: 1.5,
-    text: "Installation view, Show title, Gallery, 2025." }, // a picture outside the catalogue
-],
-```
-
-## Previewing locally
+## Running it locally
 
 ```sh
-python3 -m http.server 8000
+printf 'ADMIN_PASSWORD=test-pass\nSESSION_SECRET=%s\n' "$(openssl rand -hex 32)" > .dev.vars
+npx wrangler kv key put --binding DATA site --path scripts/seed.json --local
+npx wrangler pages dev
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8788 and http://localhost:8788/admin.
 
-## Keyboard
+## Deploying code changes
 
-In a work: ← and → step through the section, Esc returns to the wall. Anywhere: 1 to 6 jump between sections.
+```sh
+npx wrangler pages deploy --branch main
+```
+
+Daniel's content does not need a deploy; it changes the moment he saves.
+
+To change the studio password: `npx wrangler pages secret put ADMIN_PASSWORD --project-name daniels-website`, then deploy once.
