@@ -47,4 +47,4 @@ Then open http://localhost:8000.
 
 ## Keyboard
 
-In a work: ← and → step through the section, Esc returns to the wall. Anywhere: 1 to 5 jump between sections.
+In a work: ← and → step through the section, Esc returns to the wall. Anywhere: 1 to 6 jump between sections.

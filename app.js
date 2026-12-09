@@ -2,6 +2,7 @@
   "use strict";
 
   const SECTIONS = [
+    { key: "home", name: "Home" },
     { key: "paintings", name: "Paintings" },
     { key: "drawings", name: "Drawings" },
     { key: "printmaking", name: "Printmaking" },
@@ -182,7 +183,7 @@
   let lastWorkId = null;
   function route() {
     const [, key = "", id] = (location.hash || "#/").split("/");
-    const known = SECTIONS.some((s) => s.key === key);
+    const known = SECTIONS.some((s) => s.key === key && key !== "home");
     const k = known ? key : "home";
     const fromWork = lastWorkId;
 
@@ -219,7 +220,7 @@
   });
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
-  // Keyboard: arrows step, Esc returns to the wall, 1–5 jump sections.
+  // Keyboard: arrows step, Esc returns to the wall, 1–6 jump sections.
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
     const inWork = main.querySelector(".work");
@@ -229,8 +230,9 @@
     } else if (inWork && e.key === "Escape") {
       const a = main.querySelector("[data-back]");
       if (a) location.hash = a.getAttribute("href");
-    } else if (/^[1-5]$/.test(e.key)) {
-      location.hash = `#/${SECTIONS[Number(e.key) - 1].key}`;
+    } else if (/^[1-6]$/.test(e.key)) {
+      const key = SECTIONS[Number(e.key) - 1].key;
+      location.hash = key === "home" ? "#/" : `#/${key}`;
     }
   });
 

@@ -347,7 +347,7 @@ body[data-view="work"] .keys { display: inline; }
 @media (max-width: 480px) {
   :root { --row: 140px; }
   .tabs { gap: 0; justify-content: space-between; overflow: visible; margin: 0 0 -1px; padding: 0; }
-  .tabs a { padding: calc(var(--u) * 1.25) var(--u) 0; font-size: 13px; }
+  .tabs a { padding: calc(var(--u) * 1.25) 5px 0; font-size: 12px; }
   .tabs .count { display: none; }
   .label { grid-template-columns: 1fr; }
   .label .acc { padding-top: 0; }
