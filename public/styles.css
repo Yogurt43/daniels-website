@@ -87,12 +87,11 @@ figure { margin: 0; }
 figcaption { display: flex; flex-direction: column; padding-top: 12px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
 figcaption .t { color: var(--ink); font-style: italic; }
 
-/* Home: one picture, alone, in the middle of the room. */
-.cover {
-  min-height: calc(100dvh - 64px - var(--pad) * 2);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-}
-.cover .pic, .cover figcaption { width: min(100%, 980px, calc(70dvh * var(--r))); }
+/* Home: one picture, alone, filling the room under the bar and never scrolling. */
+body[data-view="home"] { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+body[data-view="home"] main { flex: 1; min-height: 0; padding: var(--pad); display: flex; }
+.cover { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+.cover .pic { width: min(100cqw, 1100px, calc(100cqh * var(--r))); }
 
 /* A year: the works one under another. */
 .column { display: flex; flex-direction: column; align-items: center; gap: 112px; padding-top: 8px; }
@@ -117,8 +116,6 @@ figcaption .t { color: var(--ink); font-style: italic; }
   .tabs { justify-content: space-between; gap: 0; }
   .tabs a { padding: 10px 6px 0; font-size: 13px; }
   .years { top: 0; position: static; justify-content: flex-start; padding: 8px 14px; overflow-x: auto; }
-  .cover { min-height: calc(100dvh - 140px); }
-  .cover .pic, .cover figcaption { width: 100%; }
   .column { gap: 64px; }
   .work { width: 100%; }
 }
