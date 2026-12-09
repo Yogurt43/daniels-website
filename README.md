@@ -24,6 +24,19 @@ Everything on the site comes from `works.js`.
 
 The statement, email and CV are at the top of `works.js` under `SITE`.
 
+## Home page
+
+The home page shows a few selected works in one column, each with its caption. Pick them in `works.js` under `SITE.home`:
+
+```js
+home: [
+  { id: "DOD.2025.01" },                                  // a work, captioned from its entry
+  { id: "DOD.2024.02", text: "A line of description." },  // with text under the caption
+  { image: "assets/works/install.jpg", ratio: 1.5,
+    text: "Installation view, Show title, Gallery, 2025." }, // a picture outside the catalogue
+],
+```
+
 ## Previewing locally
 
 ```sh

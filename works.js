@@ -29,6 +29,18 @@ window.SITE = {
     // Each line becomes a paragraph on the Info page.
     "Artist statement to come.",
   ],
+  // Home page: a few selected works, top to bottom.
+  //   { id: "DOD.2025.01" }                      a work from the list below, captioned from its record
+  //   { id: "DOD.2025.01", text: "..." }         the same, with a line of description under the caption
+  //   { image: "assets/works/install.jpg", text: "Installation view, Show title, Gallery, 2025." }
+  //                                               a free picture, such as an installation view
+  home: [
+    { id: "DOD.2025.01" },
+    { label: "Installation view", ratio: 1.6, text: "Installation view. Show title, venue, year. Placeholder for an installation photograph." },
+    { id: "DOD.2024.02" },
+    { id: "DOD.2025.05", text: "A line of description can sit under any caption, or be left out." },
+    { id: "DOD.2025.07" },
+  ],
   cv: [
     // { heading: "Education", items: ["2024  BFA, School name, City"] },
     // { heading: "Selected exhibitions", items: ["2025  Show title, Gallery, New York"] },

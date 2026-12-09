@@ -149,16 +149,46 @@
       </section>`;
   }
 
+  // Home: a few selected works in one quiet column, each with its caption.
+  function renderHome() {
+    const items = (SITE.home || []).map((h) => {
+      const w = h.id ? WORKS.find((x) => x.id === h.id) : null;
+      if (h.id && !w) return "";
+      if (w) {
+        const r = ratioOf(w);
+        const lines = [w.date, w.medium, w.dimensions].filter(Boolean).map((l) => `<span class="num">${esc(l)}</span>`).join("");
+        return `<figure class="sel">
+          <a class="sel-plate" style="--r:${r}" data-r-for="${esc(w.id)}" href="#/${w.section}/${slug(w.id)}" aria-label="${esc(w.title || "Untitled")}, ${esc(w.date)}">
+            <div class="plate" style="--r:${r}" data-r-for="${esc(w.id)}">${plate(w)}</div>
+          </a>
+          <figcaption>
+            <span class="t">${esc(w.title || "Untitled")}</span>${lines}
+            ${h.text ? `<p class="sel-text">${esc(h.text)}</p>` : ""}
+          </figcaption>
+        </figure>`;
+      }
+      // A free entry: an installation view or anything outside the catalogue.
+      const pseudo = { id: h.label || "Installation view", section: "archive", ratio: h.ratio || 1.5, image: h.image, title: h.text };
+      return `<figure class="sel">
+        <div class="sel-plate" style="--r:${pseudo.ratio}"><div class="plate" style="--r:${pseudo.ratio}">${plate(pseudo)}</div></div>
+        ${h.text ? `<figcaption><p class="sel-text sel-text-only">${esc(h.text)}</p></figcaption>` : ""}
+      </figure>`;
+    }).join("");
+    main.innerHTML = `<h1 class="visually-hidden">${esc(name)}, selected work</h1><div class="selected">${items}</div>`;
+    measure(main);
+  }
+
   let lastKey = null;
   let lastWorkId = null;
   function route() {
-    const [, key = "paintings", id] = (location.hash || "#/paintings").split("/");
+    const [, key = "", id] = (location.hash || "#/").split("/");
     const known = SECTIONS.some((s) => s.key === key);
-    const k = known ? key : "paintings";
+    const k = known ? key : "home";
     const fromWork = lastWorkId;
 
-    document.body.dataset.view = k === "info" ? "info" : id ? "work" : "wall";
-    if (k === "info") renderInfo();
+    document.body.dataset.view = k === "home" ? "home" : k === "info" ? "info" : id ? "work" : "wall";
+    if (k === "home") renderHome();
+    else if (k === "info") renderInfo();
     else if (id) renderWork(k, id);
     else renderWall(k);
 
@@ -167,7 +197,7 @@
       else a.removeAttribute("aria-current");
     });
     const w = id && WORKS.find((x) => slug(x.id) === id);
-    document.title = w ? `${w.title || "Untitled"}, ${w.date} · ${name}` : `${sectionName(k)} · ${name}`;
+    document.title = w ? `${w.title || "Untitled"}, ${w.date} · ${name}` : k === "home" ? name : `${sectionName(k)} · ${name}`;
 
     // Returning from a work puts you back at that work on the wall.
     if (!id && fromWork && k === lastKey) {
